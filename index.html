@@ -1,316 +1,655 @@
-export default function MotorSenseWebsite() {
-  return (
-    <div className="min-h-screen bg-black text-white font-sans overflow-x-hidden">
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center px-6 py-20 bg-gradient-to-br from-black via-zinc-900 to-red-950">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,rgba(255,0,80,0.4),transparent_40%)]" />
 
-        <div className="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <div className="inline-flex items-center rounded-full border border-red-500/40 bg-red-500/10 px-4 py-2 text-sm text-red-200 mb-6">
-              CVPR 2026 • Embodied AI • EMG + Egocentric Vision
-            </div>
+<!DOCTYPE html>
+<html>
 
-            <h1 className="text-6xl md:text-7xl font-black tracking-tight leading-none mb-6">
-              <span className="text-white">MotorSense</span>
-              <br />
-              <span className="bg-gradient-to-r from-red-400 to-pink-300 bg-clip-text text-transparent">
-                Learning Action
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="UMI on Legs: Making Manipulation Policies Mobile with a Manipulation-Centric Whole-body Controller">
+  <meta name="keywords" content="Robotics, Quadruped, Whole-body Control, Whole-body Manipulation">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>
+    MOTORSENSE: A Video-EMG Dataset of Motoric
+Representations for Action Understanding
+  </title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script src="https://kit.fontawesome.com/19914a84eb.js" crossorigin="anonymous"></script>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+
+<section class="hero is-link is-fullheight video" style="overflow: hidden; position:relative;">
+  <div class="hero-video" style="height: 100%; width: 177.77777778vh; min-width: 100%;min-height: 56.25vw;">
+    <video playsinline autoplay muted loop>
+      <source src=" ./static/videos/teaser-small.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-video is-hidden-tablet is-inline-block-mobile"
+    style="height: 154.28571428vw; width: 100%; min-width:64.81481481vh;min-height:100%;">
+    <video playsinline autoplay muted loop>
+      <source src=" ./static/videos/teaser-mobile-small.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="overlay"></div>
+  <!-- Hero head: will stick at the top -->
+  <div class="hero-head is-hidden-mobile">
+    <header class="navbar">
+      <div class="container is-size-5">
+        <div class="navbar-menu">
+          <div class="navbar-end">
+<!--            <a class="navbar-item pl-4 pr-4" href="./static/umi-on-legs.pdf">-->
+<!--              <span class="icon" style="margin-right:5px;">-->
+<!--                <img src="./static/images/pdf.svg" alt="PDF" />-->
+<!--              </span>-->
+<!--              <span>Paper</span>-->
+<!--            </a>-->
+<!--            <a class="navbar-item  pl-4 pr-4" href="https://arxiv.org/abs/2407.10353">-->
+<!--              <span class="icon" style="margin-right:5px;">-->
+<!--                <img src="./static/images/arxiv.svg" alt="ArXiv" />-->
+<!--              </span>-->
+<!--              <span>arXiv</span> </a>-->
+<!--            <a href="https://youtu.be/4Bp0q3xHTxE" class="navbar-item  pl-4 pr-4">-->
+<!--              <span class="icon" style="margin-right:5px;">-->
+<!--                <img src="./static/images/youtube.svg" alt="Youtube" />-->
+<!--              </span>-->
+<!--              <span>Video</span> </a>-->
+<!--            <span class="navbar-item  pl-4 pr-4">-->
+<!--              <a href="https://github.com/real-stanford/umi-on-legs" class="button is-inverted is-large">-->
+<!--                <span class="icon">-->
+<!--                  <i class="fab fa-github"></i>-->
+<!--                </span>-->
+<!--                <span>Code</span>-->
+<!--              </a>-->
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Hero content: will be in the middle -->
+  <div class="hero-body">
+    <div class="container has-text-centered">
+      <h1 class="title is-1 publication-title is-size-1-mobile" style="font-size: 12rem;">
+        MOTORSENSE
+      </h1>
+      <h1 class="subtitle is-1 publication-title is-size-4-mobile" style="font-size: 4rem;">
+        A Video-EMG Dataset of Motoric Representations  <br class="is-hidden-mobile"> for Action Understanding
+      </h1>
+<!--      <h1 class="is-2 is-italic is-size-4-mobile" style="font-size: 2rem; opacity: 80%;">-->
+<!--        Conference on Robot Learning 2024-->
+<!--      </h1>-->
+<!--      <h1 class="is-2 is-italic is-size-4-mobile" style="font-size: 1.5rem; opacity: 80%;">-->
+<!--        <b>Spotlight</b> WCBM Workshop CoRL 2024-->
+<!--      </h1>-->
+<!--      <h1 class="is-2 is-italic is-size-4-mobile" style="font-size: 1.5rem; opacity: 80%;">-->
+<!--        X-Embodiment Workshop CoRL 2024-->
+<!--      </h1>-->
+      <div class="column has-text-centered is-hidden-tablet">
+        <div class="publication-links">
+          <!-- PDF Link. -->
+          <span class="link-block">
+            <a href="./static/umi-on-legs.pdf" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon">
+                <img src="./static/images/pdf.svg" alt="PDF" />
               </span>
-              <br />
-              <span className="text-zinc-300 text-5xl md:text-6xl">
-                Through Muscle Signals
-              </span>
-            </h1>
-
-            <p className="text-xl text-zinc-300 leading-relaxed max-w-2xl mb-8">
-              The first large-scale paired egocentric video and surface electromyography (EMG) dataset for understanding fine-grained human manipulation.
-            </p>
-
-            <div className="flex flex-wrap gap-4 mb-10">
-              <button className="px-6 py-3 rounded-2xl bg-red-500 hover:bg-red-400 transition text-lg font-semibold shadow-lg shadow-red-500/20">
-                Paper
-              </button>
-              <button className="px-6 py-3 rounded-2xl border border-zinc-700 hover:border-zinc-500 transition text-lg">
-                Dataset
-              </button>
-              <button className="px-6 py-3 rounded-2xl border border-zinc-700 hover:border-zinc-500 transition text-lg">
-                Code
-              </button>
-            </div>
-
-            <div className="grid grid-cols-3 gap-6 max-w-xl">
-              <div>
-                <div className="text-4xl font-bold text-red-400">25h</div>
-                <div className="text-zinc-400 mt-1">Unscripted Manipulation</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-red-400">8ch</div>
-                <div className="text-zinc-400 mt-1">Bimanual EMG</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-red-400">35.8%</div>
-                <div className="text-zinc-400 mt-1">Action Recognition Gain</div>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="rounded-3xl border border-zinc-800 bg-zinc-950/70 backdrop-blur-xl p-8 shadow-2xl shadow-red-500/10">
-              <div className="aspect-video rounded-2xl bg-gradient-to-br from-zinc-900 to-zinc-800 flex items-center justify-center border border-zinc-700 overflow-hidden">
-                <div className="text-center px-8">
-                  <div className="text-7xl mb-6">🦾</div>
-                  <div className="text-2xl font-bold mb-3">Egocentric Video + EMG</div>
-                  <p className="text-zinc-400 leading-relaxed">
-                    Synchronized video, muscle activation, IMU, and audio streams revealing the hidden motor structure of manipulation.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="absolute -bottom-6 -left-6 bg-red-500 rounded-2xl p-5 shadow-2xl shadow-red-500/30">
-              <div className="text-sm uppercase tracking-wider opacity-80">New Modality</div>
-              <div className="text-2xl font-bold">Motor Codes</div>
-            </div>
-          </div>
+              <span>Paper</span>
+            </a>
+          </span>
+<!--          <span class="link-block">-->
+<!--            <a href="https://arxiv.org/abs/2407.10353" class="external-link button is-normal is-rounded is-dark">-->
+<!--              <span class="icon">-->
+<!--                <img src="./static/images/arxiv.svg" alt="ArXiv" />-->
+<!--              </span>-->
+<!--              <span>arXiv</span>-->
+<!--            </a>-->
+<!--          </span>-->
+<!--          &lt;!&ndash; Video Link. &ndash;&gt;-->
+<!--          <span class="link-block">-->
+<!--            <a href="https://youtu.be/4Bp0q3xHTxE" class="external-link button is-normal is-rounded is-dark">-->
+<!--              <span class="icon">-->
+<!--                <img src="./static/images/youtube.svg" alt="Youtube" />-->
+<!--              </span>-->
+<!--              <span>Video</span>-->
+<!--            </a>-->
+<!--          </span>-->
+<!--          &lt;!&ndash; Code Link. &ndash;&gt;-->
+<!--          <span class="link-block">-->
+<!--            <a href="https://github.com/real-stanford/umi-on-legs"-->
+<!--              class="external-link button is-normal is-rounded is-dark">-->
+<!--              <span class="icon">-->
+<!--                <i class="fab fa-github"></i>-->
+<!--              </span>-->
+<!--              <span>Code</span>-->
+<!--            </a>-->
+<!--          </span>-->
         </div>
-      </section>
-
-      {/* Abstract Section */}
-      <section className="py-24 px-6 bg-zinc-950">
-        <div className="max-w-5xl mx-auto">
-          <div className="mb-12">
-            <div className="text-red-400 uppercase tracking-[0.3em] text-sm mb-4">
-              Abstract
-            </div>
-            <h2 className="text-5xl font-bold leading-tight">
-              Vision Models Observe Consequences.
-              <br />
-              <span className="text-zinc-400">MotorSense Observes Intent.</span>
-            </h2>
-          </div>
-
-          <div className="rounded-3xl border border-zinc-800 bg-zinc-900/50 p-10 text-lg leading-9 text-zinc-300 backdrop-blur">
-            <p>
-              Computer vision models learn hand actions only from their visual consequences, without access to the embodied motor signals that generate them. MotorSense addresses this limitation with the first large-scale paired egocentric video and surface electromyography (EMG) dataset.
-            </p>
-
-            <p className="mt-6">
-              Unlike manual annotations, EMG captures dense, continuous information about finger articulation, hand configuration, and force interactions directly from muscle activity. These signals remain available even under heavy occlusion and without labeler bias.
-            </p>
-
-            <p className="mt-6">
-              To bridge low-level motor activity with high-level semantics, we introduce <span className="text-red-400 font-semibold">motor codes</span>, a mid-level representation learned from EMG. We use motor codes for both representation learning and controllable video generation, yielding major improvements across action recognition and 3D hand-object reconstruction tasks.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="py-24 px-6 bg-black">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <div className="text-red-400 uppercase tracking-[0.3em] text-sm mb-4">
-              Key Contributions
-            </div>
-            <h2 className="text-5xl font-bold mb-6">
-              A New Interface Between
-              <span className="text-red-400"> Vision and Action</span>
-            </h2>
-            <p className="text-xl text-zinc-400 max-w-3xl mx-auto">
-              MotorSense captures the latent structure of human manipulation through synchronized multimodal sensing.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: 'Large-Scale Dataset',
-                desc: '25 hours of natural bimanual manipulation with synchronized egocentric video, EMG, IMU, and audio.',
-                icon: '📦'
-              },
-              {
-                title: 'Dense Motor Signals',
-                desc: 'EMG captures fine-grained finger articulation and force dynamics beyond visible appearance.',
-                icon: '⚡'
-              },
-              {
-                title: 'Motor Codes',
-                desc: 'A learned mid-level representation bridging low-level muscle activity and semantic actions.',
-                icon: '🧠'
-              },
-              {
-                title: 'Cross-Modal Learning',
-                desc: 'Pre-training visual backbones using motor prediction substantially improves downstream tasks.',
-                icon: '🎥'
-              }
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="group rounded-3xl border border-zinc-800 bg-zinc-950 p-8 hover:border-red-500/40 hover:-translate-y-1 transition-all duration-300"
-              >
-                <div className="text-5xl mb-6">{item.icon}</div>
-                <h3 className="text-2xl font-bold mb-4">{item.title}</h3>
-                <p className="text-zinc-400 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Results */}
-      <section className="py-24 px-6 bg-gradient-to-b from-zinc-950 to-black">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <div className="text-red-400 uppercase tracking-[0.3em] text-sm mb-4">
-              Results
-            </div>
-            <h2 className="text-5xl font-bold">
-              Strong Gains Across
-              <span className="text-red-400"> Embodied Understanding</span>
-            </h2>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-8">
-            <div className="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-10">
-              <div className="text-zinc-400 mb-4">Action Recognition</div>
-              <div className="text-7xl font-black text-red-400 mb-4">+35.8%</div>
-              <div className="text-2xl font-semibold mb-6">Relative Top-1 Accuracy Improvement</div>
-              <p className="text-zinc-400 leading-relaxed">
-                Under frozen-evaluation protocols on EPIC-Kitchens, Ego-Exo4D, and Meccano, motor-code pretraining substantially improves action understanding.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-10">
-              <div className="text-zinc-400 mb-4">3D Hand-Object Reconstruction</div>
-              <div className="text-7xl font-black text-red-400 mb-4">24.72mm</div>
-              <div className="text-2xl font-semibold mb-6">Mean Per-Joint Error</div>
-              <p className="text-zinc-400 leading-relaxed">
-                MotorSense improves both hand pose reconstruction and object pose estimation on ARCTIC through end-to-end fine-tuning.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Method Section */}
-      <section className="py-24 px-6 bg-black">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <div className="text-red-400 uppercase tracking-[0.3em] text-sm mb-4">
-              Method
-            </div>
-            <h2 className="text-5xl font-bold mb-8 leading-tight">
-              From Raw Muscle Activity
-              <br />
-              to Semantic Understanding
-            </h2>
-
-            <div className="space-y-8">
-              <div className="flex gap-5">
-                <div className="w-12 h-12 rounded-2xl bg-red-500/20 flex items-center justify-center text-red-400 font-bold text-xl">
-                  1
-                </div>
-                <div>
-                  <h3 className="text-2xl font-semibold mb-2">EMG Acquisition</h3>
-                  <p className="text-zinc-400 leading-relaxed">
-                    Surface EMG bands record activation patterns across forearm muscles responsible for manipulation.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-5">
-                <div className="w-12 h-12 rounded-2xl bg-red-500/20 flex items-center justify-center text-red-400 font-bold text-xl">
-                  2
-                </div>
-                <div>
-                  <h3 className="text-2xl font-semibold mb-2">Motor Code Learning</h3>
-                  <p className="text-zinc-400 leading-relaxed">
-                    Continuous EMG streams are compressed into structured latent motor representations.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-5">
-                <div className="w-12 h-12 rounded-2xl bg-red-500/20 flex items-center justify-center text-red-400 font-bold text-xl">
-                  3
-                </div>
-                <div>
-                  <h3 className="text-2xl font-semibold mb-2">Cross-Modal Supervision</h3>
-                  <p className="text-zinc-400 leading-relaxed">
-                    Visual backbones learn action structure directly from embodied motor supervision.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-3xl border border-zinc-800 bg-zinc-950 p-10 overflow-hidden">
-            <div className="space-y-6">
-              <div className="rounded-2xl bg-zinc-900 p-5 border border-zinc-800">
-                <div className="text-zinc-500 text-sm mb-2">Input Modalities</div>
-                <div className="flex flex-wrap gap-3">
-                  {['Egocentric Video', 'EMG', 'IMU', 'Audio'].map((item) => (
-                    <span
-                      key={item}
-                      className="px-4 py-2 rounded-full bg-red-500/10 border border-red-500/20 text-red-300"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex justify-center text-5xl text-zinc-600">↓</div>
-
-              <div className="rounded-2xl bg-red-500/10 border border-red-500/30 p-6 text-center">
-                <div className="text-3xl font-black text-red-400 mb-2">Motor Codes</div>
-                <div className="text-zinc-300">
-                  Mid-level latent representation of manipulation
-                </div>
-              </div>
-
-              <div className="flex justify-center text-5xl text-zinc-600">↓</div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-2xl bg-zinc-900 p-6 border border-zinc-800 text-center">
-                  <div className="text-3xl mb-3">🎯</div>
-                  <div className="font-semibold">Action Recognition</div>
-                </div>
-
-                <div className="rounded-2xl bg-zinc-900 p-6 border border-zinc-800 text-center">
-                  <div className="text-3xl mb-3">🖐️</div>
-                  <div className="font-semibold">3D Reconstruction</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-zinc-900 py-12 px-6 bg-black">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-          <div>
-            <div className="text-2xl font-black">MotorSense</div>
-            <div className="text-zinc-500 mt-1">
-              Embodied AI through motor supervision.
-            </div>
-          </div>
-
-          <div className="flex gap-4">
-            <button className="px-5 py-3 rounded-xl border border-zinc-800 hover:border-zinc-600 transition">
-              arXiv
-            </button>
-            <button className="px-5 py-3 rounded-xl border border-zinc-800 hover:border-zinc-600 transition">
-              GitHub
-            </button>
-            <button className="px-5 py-3 rounded-xl border border-zinc-800 hover:border-zinc-600 transition">
-              Dataset
-            </button>
-          </div>
-        </div>
-      </footer>
+      </div>
     </div>
-  )
-}
+
+  </div>
+
+  <!-- Hero footer: will stick at the bottom -->
+<div class="hero-foot is-hidden-mobile">
+  <nav class="tabs is-boxed is-fullwidth is-size-5">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#dataset">Dataset</a></li>
+      <li><a href="#motor-representations">Motor Representations</a></li>
+      <li><a href="#benchmarks">Benchmarks</a></li>
+      <li><a href="#hardware">Hardware</a></li>
+      <li><a href="#analysis">Analysis</a></li>
+      <li><a href="#qa">Q & A</a></li>
+    </ul>
+  </nav>
+</div>
+</section>
+
+
+
+
+<section class="section is-medium" id="overview">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths has-text-justified is-hidden-mobile">
+        <h2 class="subtitle ">
+          <strong>MotorSense</strong> captures hand motor activity using EMG devices consisting of 8 equally spaced electrodes around the lower forearm (see Figure \ref{fig:emg_hardware}). EMG directly senses the electrical activity produced by muscles through the skin, where different muscles produce distinct activation profiles across the electrode array. The EMG records activation of the forearm's roughly 20 muscles, which drive essentially all hand manipulation. EMG signals encode both hand forces \cite{duque1995evaluation} and fine-grained, dynamic finger articulation \cite{salter2024emg2pose}. In addition to EMG, we record IMU streams from the wrist device capturing translational and rotational acceleration of the hand in space, and synchronize these signals with egocentric video and audio captured by Meta Aria glasses. Together, these streams form a time-synchronized multimodal record of natural manipulation — one in which the structure of hand action lies latent within the continuous motor signal.
+        </h2>
+        <br>
+        <h2 class="subtitle">
+          <strong>The best part?</strong>
+          EMG directly captures muscle activation patterns responsible for dexterous
+          hand manipulation, encoding information about force, intent, articulation,
+          and motor preparation that is often invisible in video alone.
+        </h2>
+
+
+        <h2 class="subtitle">
+          Together, these streams form a time-synchronized multimodal record of
+          natural human interaction, enabling new benchmarks in action understanding,
+          future action prediction, and motor representation learning.
+        </h2>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ========================================================= -->
+<!-- DATASET SECTION -->
+<!-- ========================================================= -->
+
+<section class="section is-small" id="dataset">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+
+        <h2 class="title is-1 has-text-centered is-size-4-mobile">
+          The MotorSense Dataset
+        </h2>
+
+        <div class="content">
+          <p>
+            Human action understanding has traditionally relied on visual observation.
+            However, many critical aspects of action — such as force generation,
+            motor intent, and fine-grained articulation — are only partially visible.
+          </p>
+        </div>
+
+        <div class="content">
+          <p>
+            MotorSense augments egocentric video with synchronized EMG and IMU streams,
+            enabling models to access the latent motor processes underlying natural
+            human manipulation.
+          </p>
+        </div>
+
+        <div class="content">
+          <p>
+            Our recordings span diverse real-world environments and daily activities,
+            providing rich multimodal observations of embodied human behavior.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ========================================================= -->
+<!-- MOTOR REPRESENTATIONS -->
+<!-- ========================================================= -->
+
+<section class="section is-small has-background-black has-text-light"
+         id="motor-representations">
+
+  <div class="container is-max-desktop">
+
+    <h2 class="title is-1 has-text-white is-size-4-mobile">
+      Motor Signals as Action Representations
+    </h2>
+
+    <div class="content has-text-justified">
+      <p>
+        EMG signals provide direct access to the electrical activity generated by
+        forearm muscles during interaction.
+        Unlike video alone, motor signals capture latent information about force,
+        intent, grasp preparation, and fine-grained finger articulation.
+      </p>
+    </div>
+
+    <div class="content has-text-justified">
+      <p>
+        Because motor activity often precedes visible motion, MotorSense enables
+        the study of predictive motor representations and temporally grounded
+        action understanding.
+      </p>
+    </div>
+
+    <div class="content has-text-justified">
+      <p>
+        By aligning EMG, IMU, audio, and egocentric video streams, we investigate
+        how multimodal representations emerge across sensory and motor modalities.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ========================================================= -->
+<!-- BENCHMARKS -->
+<!-- ========================================================= -->
+
+<section class="section is-small" id="benchmarks">
+  <div class="container is-max-desktop">
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths is-centered">
+
+        <h2 class="title is-3 has-text-centered is-size-5-mobile">
+          Benchmarks and Learning Tasks
+        </h2>
+
+        <div class="content has-text-justified">
+          <p>
+            MotorSense enables a broad range of multimodal learning problems
+            spanning action understanding, temporal prediction, and representation learning.
+          </p>
+        </div>
+
+        <div class="content has-text-justified">
+          <p>
+            We benchmark models on action recognition, future action prediction,
+            cross-modal retrieval, and multimodal fusion between video, EMG,
+            IMU, and audio streams.
+          </p>
+        </div>
+
+        <div class="content has-text-justified">
+          <p>
+            Our dataset also supports studying predictive motor behavior,
+            subject generalization, and temporally grounded action representations.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ========================================================= -->
+<!-- HARDWARE -->
+<!-- ========================================================= -->
+
+<section class="section is-small" id="hardware">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+
+        <h2 class="title is-1 has-text-centered is-size-4-mobile">
+          Hardware and Data Collection
+        </h2>
+
+        <div class="content">
+          <p>
+            MotorSense captures synchronized multimodal recordings using a wearable
+            sensing platform combining EMG, IMU, audio, and egocentric vision.
+          </p>
+        </div>
+
+        <div class="content">
+          <p>
+            EMG signals are recorded using an 8-electrode forearm device positioned
+            around the lower arm to capture activation patterns across muscles involved
+            in dexterous hand manipulation.
+          </p>
+        </div>
+
+        <div class="content">
+          <p>
+            Egocentric RGB video and audio are captured using Meta Aria glasses,
+            while IMU streams provide translational and rotational measurements
+            of hand movement.
+          </p>
+        </div>
+
+        <div class="content">
+          <p>
+            All modalities are temporally synchronized to form a unified multimodal
+            record of natural human interaction.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ========================================================= -->
+<!-- REPRESENTATION ANALYSIS -->
+<!-- ========================================================= -->
+
+<section class="section is-small" id="analysis">
+  <div class="container is-max-desktop">
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+
+        <h2 class="title is-3 has-text-centered is-size-5-mobile">
+          Representation Analysis
+        </h2>
+
+        <div class="content has-text-justified">
+          <p>
+            We analyze how motor representations emerge across modalities using
+            embedding visualization, temporal alignment analysis, and cross-modal retrieval.
+          </p>
+        </div>
+
+        <div class="content has-text-justified">
+          <p>
+            Our experiments demonstrate that EMG signals contain complementary
+            information to video, particularly for force-sensitive and visually ambiguous actions.
+          </p>
+        </div>
+
+        <div class="content has-text-justified">
+          <p>
+            We further investigate how motor activity evolves across time,
+            revealing predictive structure that often precedes observable motion.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--<section class="section is-small">-->
+<!--  <div class="container is-max-desktop">-->
+<!--    <h2 class="title is-3 is-size-4-mobile">Our Team</h2>-->
+<!--    <div class="container has-text-centered">-->
+<!--      <div class="publication-authors is-flex justify-content is-justify-content-space-around is-hidden-mobile">-->
+<!--        <div class="author-block has-text-centered has-addons-centered">-->
+<!--          <figure class="image is-128x128">-->
+<!--            <a href="https://huy-ha.github.io/">-->
+<!--              <img class="is-rounded-->
+<!--                      " src="./static/images/huy.jpg" alt="Huy Ha">-->
+<!--            </a>-->
+<!--          </figure>-->
+<!--          <a href="https://huy-ha.github.io/">Huy Ha</a><sup>*,1,2</sup>-->
+<!--        </div>-->
+<!--        <div class="author-block has-text-centered has-addons-centered">-->
+<!--          <figure class="image is-128x128">-->
+<!--            <a href="https://yihuai-gao.github.io/">-->
+<!--              <img class="is-rounded-->
+<!--                      " src="./static/images/yihuai.png" alt="Yihuai Gao">-->
+<!--            </a>-->
+<!--          </figure>-->
+<!--          <a href="https://yihuai-gao.github.io/">Yihuai Gao</a><sup>*,1</sup>-->
+<!--        </div>-->
+<!--        <div class="author-block has-text-centered has-addons-centered">-->
+<!--          <figure class="image is-128x128">-->
+<!--            <a href="https://zipengfu.github.io/">-->
+<!--              <img class="is-rounded-->
+<!--                      " src="./static/images/zipeng.jpg" alt="Zipeng Fu">-->
+<!--            </a>-->
+<!--          </figure>-->
+<!--          <a href="https://zipengfu.github.io/">Zipeng Fu</a><sup>1</sup>-->
+<!--        </div>-->
+<!--        <div class="author-block has-text-centered has-addons-centered">-->
+<!--          <figure class="image is-128x128">-->
+<!--            <a href="https://www.jie-tan.net/">-->
+<!--              <img class="is-rounded-->
+<!--                      " src="./static/images/jie.jpg" alt="Jie Tan">-->
+<!--            </a>-->
+<!--          </figure>-->
+<!--          <a href="https://www.jie-tan.net/">Jie Tan</a><sup>3</sup>-->
+<!--        </div>-->
+<!--        <div class="author-block has-text-centered has-addons-centered">-->
+<!--          <figure class="image is-128x128">-->
+<!--            <a href="https://shurans.github.io/">-->
+<!--              <img class="is-rounded-->
+<!--                      " src="./static/images/shuran.jpg" alt="Shuran Song">-->
+<!--            </a>-->
+<!--          </figure>-->
+<!--          <a href="https://shurans.github.io/">Shuran Song</a><sup>1,2</sup>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      <div class="is-flex is-flex-direction-row is-flex-wrap-wrap is-justify-content-space-evenly is-hidden-tablet">-->
+<!--        <div class="author-block has-text-centered has-addons-centered">-->
+<!--          <figure class="image  is-96x96">-->
+<!--            <a href="https://huy-ha.github.io/">-->
+<!--              <img class="is-rounded-->
+<!--                      " src="./static/images/huy.jpg" alt="Huy Ha">-->
+<!--            </a>-->
+<!--          </figure>-->
+<!--          <a href="https://huy-ha.github.io/">Huy Ha</a><sup>*,1,2</sup>-->
+<!--        </div>-->
+<!--        <div class="author-block has-text-centered has-addons-centered">-->
+<!--          <figure class="image  is-96x96">-->
+<!--            <a href="https://yihuai-gao.github.io/">-->
+<!--              <img class="is-rounded-->
+<!--                      " src="./static/images/yihuai.png" alt="Yihuai Gao">-->
+<!--            </a>-->
+<!--          </figure>-->
+<!--          <a href="https://yihuai-gao.github.io/">Yihuai Gao</a><sup>*,1</sup>-->
+<!--        </div>-->
+<!--        <div class="author-block has-text-centered has-addons-centered">-->
+<!--          <figure class="image is-96x96">-->
+<!--            <a href="https://zipengfu.github.io/">-->
+<!--              <img class="is-rounded-->
+<!--                      " src="./static/images/zipeng.jpg" alt="Zipeng Fu">-->
+<!--            </a>-->
+<!--          </figure>-->
+<!--          <a href="https://zipengfu.github.io/">Zipeng Fu</a><sup>1</sup>-->
+<!--        </div>-->
+<!--        <div class="author-block has-text-centered has-addons-centered">-->
+<!--          <figure class="image  is-96x96">-->
+<!--            <a href="https://www.jie-tan.net/">-->
+<!--              <img class="is-rounded-->
+<!--                      " src="./static/images/jie.jpg" alt="Jie Tan">-->
+<!--            </a>-->
+<!--          </figure>-->
+<!--          <a href="https://www.jie-tan.net/">Jie Tan</a><sup>3</sup>-->
+<!--        </div>-->
+<!--        <div class="author-block has-text-centered has-addons-centered">-->
+<!--          <figure class="image  is-96x96">-->
+<!--            <a href="https://shurans.github.io/">-->
+<!--              <img class="is-rounded-->
+<!--                      " src="./static/images/shuran.jpg" alt="Shuran Song">-->
+<!--            </a>-->
+<!--          </figure>-->
+<!--          <a href="https://shurans.github.io/">Shuran Song</a><sup>1,2</sup>-->
+<!--        </div>-->
+<!--      </div>-->
+
+
+
+<!--      <div class="publication-authors">-->
+<!--        <span class="author-block"><sup>1</sup>Stanford University, </span>-->
+<!--        <span class="author-block"><sup>2</sup>Columbia University, </span>-->
+<!--        <span class="author-block"><sup>3</sup>Google DeepMind, </span>-->
+<!--        <span class="author-block">*Equal contribution</span>-->
+<!--      </div>-->
+
+
+<!--    </div>-->
+<!--    <br>-->
+<!--    <pre class="is-hidden-mobile"><code>@inproceedings{ha2024umilegs,-->
+<!--  title={{UMI} on Legs: Making Manipulation Policies Mobile with Manipulation-Centric Whole-body Controllers},-->
+<!--  author={Huy Ha and Yihuai Gao and Zipeng Fu and Jie Tan and Shuran Song},-->
+<!--  year={2024},-->
+<!--  booktitle={Proceedings of the 2024 Conference on Robot Learning},-->
+<!--}</code></pre>-->
+<!--    <p>-->
+<!--      If you have any questions, please contact <a href="https://huy-ha.github.io/">Huy Ha</a> and <a-->
+<!--        href="https://yihuai-gao.github.io/">Yihuai Gao</a> 🐕-->
+<!--    </p>-->
+<!--  </div>-->
+<!--</section>-->
+
+
+
+<section class="section is-small" id="qa">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered ">
+      <div class="column is-four-fifths">
+        <h2 class="title is-4 has-text-centered is-size-5-mobile">Questions & Answers</h2>
+
+        <div class="block">
+          <h3 class="title is-6">
+            What can't this framework do?
+          </h3>
+          <p>
+            There is only a one-way communication from the manipulation visuo-motor policy to the whole-body
+            controller,
+            via an end-effector trajectory interface. This has two main drawbacks:<br><br>
+            <b>(1) Guarantee Reachability</b>.
+            Sometimes the manipulation policy would ask the controller to move to target poses it can't track, like
+            ones
+            that are too high or rotate the gripper by too much.
+            Ideally, the controller could communicate to the manipulation policy what the
+            hardware is capable of as well.
+            <br><br>
+            <b>(2) Track Multiple End-effectors</b>.
+            Ideally, our robots would involve their entire body in manipulation tasks, not just its gripper.
+            Towards involving the robot's feet, body, and arms in manipulation as well, the real-world data collection
+            platform,
+            manipulation-controller interface, and the whole-body controller formulation has some work to do.
+          </p>
+        </div>
+
+        <div class="block">
+          <h3 class="title is-6">
+            I want to build a foundation policy for robotics.
+            What can UMI on Legs teach me about how to go about it?
+          </h3>
+          <p>
+            Tossing was flashy, but the in-the-wild cup rearrangement task (shown below) changed my perspective on what
+            a foundation policy for robotics should look like.
+            <video autoplay muted loop playsinline width="100%">
+              <source src="./static/videos/teaser.mp4" type="video/mp4">
+            </video>
+            We were able to just plug-and-play UMI's publicly released policy onto our robot dog (seen above in 1x
+            speed)!
+            With an expressive embodiment-agnostic interface in place, I'm optimistic about a world where people can
+            separately develop ever more general
+            visuo-motor policies and ever more robust WBCs, knowing that they can be plugged-and-played together in the
+            end.
+
+          </p>
+        </div>
+
+
+        <div class="block">
+          <h3 class="title is-6">
+            Can learning to track end-effector trajectories <i>really</i> result in kettlebell pushing?
+          </h3>
+          <p>
+            Yes, and no 🙃 Let me explain.<br><br>
+            Yes, because the kettlebell does get pushed to its target zone in our experiments, which technically
+            counts
+            as a success.
+            No, because the robot's behavior was not very elegant, despite the hardware being physically capable of
+            much
+            smoother, stronger pushes.
+            We've included mass, center of mass, and other joint domain randomization during training, but additionally
+            including force-torque perturbations at the end-effector during WBC
+            training could address take us a step closer to more robust pushing behaviors.
+          </p>
+        </div>
+
+
+
+        <div class="block" id="wbc-prior-works">
+          <h3 class="title is-6">
+            Isn't this just <a href="https://manipulation-locomotion.github.io/">DeepWBC</a> or <a
+              href="https://wholebody-b1.github.io/">Visual Whole-Body Control</a>?
+          </h3>
+          <p>
+            These whole-body controllers are not manipulation-centric - they do not track end-effector trajectories in
+            task-frame.
+            Instead, they track instantaneous end-effector targets in body-frame, and depend on the quadruped's base
+            command.
+            This means their controllers can't be used to deploy existing table-top visuo-motor manipulation policies.
+          </p>
+        </div>
+      </div>
+</section>
+
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            Website template modified from <a href="https://nerfies.github.io/">NeRFies</a> and <a
+              href="https://huy-ha.github.io/scalingup/">Scaling Up Distilling Down</a>.
+          </p>
+          <p>
+            This website is licensed under a <a rel="license"
+              href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            This means you are free to borrow and modify the <a
+              href="https://github.com/nerfies/nerfies.github.io">source
+              code</a> of this website as long as
+            you link back to the <a href="https://nerfies.github.io/">NeRFies</a> page in the footer.
+            Please remember to remove the analytics code included in the header of the website which
+            you do not want on your website.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+
+</html>
