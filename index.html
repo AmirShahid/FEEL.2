@@ -1,43 +1,478 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MOTORSENSE: A Video-EMG Dataset of Motoric Representations for Action Understanding</title>
-  
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-  <link href='http://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'>
-  
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
-  <style type="text/css">
+<html><head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MNQV6WN8YB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MNQV6WN8YB');
+</script>
+
+      <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/academicons.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+<meta name="google-site-verification" content="UHuzoTHb9e_vRqMHahXyAaN_HTRbxXlI5RYnHsPHQ0k" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+ <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+<link href='http://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'>
+<meta charset="UTF-8">
+<style type="text/css">
     body {
         font-family: Roboto, sans-serif;
-        font-weight: 400;
+        font-weight:400;
+        font-size:26px;
+        margin-left: auto;
+        margin-right: auto;
+        justify-items: stretch;
+        width: 1600px;
         color: #363636;
-        line-height: 1.6;
-        background-color: #ffffff;
+        line-height: 1.4
+    }
+    
+        
+    .rounded-rectangle {
+            font-size: 14pt;
+            width: fit-content;
+            padding: 12px;
+            background-color: #363636; 
+            border-radius: 40px;
+            text-align: center;
+            color: #70ad47; 
+            text-decoration: none; /* Remove underline for anchor text */
+            display: inline-block; /* Make the anchor behave like a block-level element */
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+    
+    .rounded-rectangle a {
+            color: inherit;
+            text-decoration: none;
+        }
+ 
+    .rounded-rectangle:hover {
+            opacity: 90%;
+        }
+        
+    
+    .rounded-rectangle:before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 100%;
+    background-image: linear-gradient(
+        120deg,
+        rgba(211,211,211, 0) 10%,
+        rgba(211,211,211, .2),
+        rgba(211,211,211, 0) 90%
+    );
+    top: 0;
+    left: -100px;
+    animation: shine 5s infinite linear; /* Animation */
+    }
+    
+    @keyframes shine {
+    0% {left: -100px}
+    50% {left: 80%}
+    100% {left: -100px}
     }
 
-    /* --- New Banner Styles --- */
-    .hero-banner {
-        /* Replace 'banner.jpg' with your actual image file in the repo */
-        background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('banner.jpg') center/cover no-repeat;
+    .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 20px;
+            background-color: #555; /* Darker gray for the popup */
+            color: white;
+            border-radius: 10px;
+            z-index: 1;
+        }
+
+    .close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
         color: white;
-        padding: 100px 20px;
+        cursor: pointer;
+    }
+    
+    .popup-text {
+            text-align: left; 
+    }
+    
+    
+    .blink {
+        animation: blink 2s infinite;
+    }
+    
+    @keyframes blink {
+        50% {
+            color: #363636;
+            }
+    }
+    
+    h1 {
+        font-weight:500;
+    }
+
+    .disclaimerbox {
+        background-color: #eee;
+        border: 1px solid #eeeeee;
+        border-radius: 10px ;
+        -moz-border-radius: 10px ;
+        -webkit-border-radius: 10px ;
+        padding: 20px;
+    }
+
+    video.header-vid {
+        height: 140px;
+        border: 1px solid black;
+        border-radius: 10px ;
+        -moz-border-radius: 10px ;
+        -webkit-border-radius: 10px ;
+    }
+
+    img.header-img {
+        height: 140px;
+        border: 1px solid black;
+        border-radius: 10px ;
+        -moz-border-radius: 10px ;
+        -webkit-border-radius: 10px ;
+    }
+
+    img.rounded {
+        border: 1px solid #eeeeee;
+        border-radius: 10px ;
+        -moz-border-radius: 10px ;
+        -webkit-border-radius: 10px ;
+    }
+
+    a:link, a:visited
+    {
+        color: #70ad47;
+        text-decoration: none;
+    }
+    a:hover {
+        color: 	#70ad47;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+    }
+
+    td.dl-link {
+        height: 160px;
         text-align: center;
-        margin-bottom: 40px;
+        font-size: 22px;
     }
-    .hero-banner h1 {
-        color: white;
-        font-size: 2.8rem;
-        font-family: 'Castoro', serif;
-        font-weight: 800;
-        max-width: 1100px;
-        margin: 0 auto;
-        line-height: 1.2;
+
+    .vert-cent {
+        position: relative;
+        top: 50%;
+        transform: translateY(-50%);
     }
-    .hero-banner h2 {
-        color: #e0e0e0;
+
+    hr
+    {
+        border: 0;
+        height: 1.1px;
+        background-image: linear-gradient(to right, rgba(10, 10, 10, 0),
+    rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0));
+        margin: 1em 0 3em 0;
+    }
+    
+    .frame {
+        border: 1px solid #70ad47;
+        margin: auto;
+    }
+    p {
+        font-family: 'Google Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        line-height: 1.6;
+    }
+    tr.spaceUnder>td {
+        padding-bottom: 1em;
+    }
+    .video-container {
+        display: flex;
+        justify-content: center; /* Center horizontally */
+        align-items: center; /* Center vertically */
+    }
+</style>
+
+
+
+<!------------------------------------->     
+<!-- Browser Tab Heading goes here...-->
+<!------------------------------------->     
+        <title>FeelAnyForce</title>
+
+  </head>
+
+  <body data-gr-c-s-loaded="true" style="background-color:rgb(255, 255, 255);">
+    <br> 
+    <center>
+
+      <span style="font-size:40px; font-weight:850;font-family: Castoro">FeelAnyForce: <br></span> <span style="font-size:37px; font-weight:300;font-family: Castoro"> Estimating Contact Force Feedback <br> from Tactile
+Sensation for Vision-Based Tactile Sensors
+	</span>
+    </center>
+
+
+
+
+    
+   <br>
+      <table align="center" style="margin-bottom:10px" width="750px">
+       <tbody><tr class="spaceUnder">
+<!------------------------------------->     
+<!-- Add or Change Author names here -->
+<!------------------------------------->     
+        <td align="center" width="200px">
+        <center>
+        <span style="font-size:20px;font-weight:400"><a href="https://amirshahid.github.io/">Amir-Hossein Shahidzadeh<sup>*</sup></a></span>
+        </center>
+        </td>
+            
+        <td align="center" width="200px">
+        <center>
+        <span style="font-size:20px;font-weight:400"><a href="">Gabriele Caddeo<sup>*</sup></a></span>
+        </center>
+        </td>
+
+
+        <td align="center" width="200px">
+        <center>
+        <span style="font-size:20px;font-weight:400"><a href="">Koushik Alapati</a></span>
+        </center>
+        </td>
+
+        
+    </tbody></table>
+    
+    <table align="center" width="750px">
+        
+        </tr>
+        <td align="center" width="200px">
+        <center>
+        <span style="font-size:20px;font-weight:400"><a href="">Lorenzo Natale</a></span>
+        </center>
+        </td>
+    	    <td align="center" width="200px">
+            <center>
+            <span style="font-size:20px;font-weight:400"><a href="http://www.cfar.umd.edu/~fer/">Cornelia Ferm&#252ller</a></span>
+            </center>
+            </td>
+    
+    	    <td align="center" width="200px">
+            <center>
+            <span style="font-size:20px;font-weight:400"><a href="http://www.cfar.umd.edu/~yiannis/">Yiannis Aloimonos</a></span>
+            </center>
+            </td>
+         </tr>
+    </tbody></table>
+    
+    <br>
+    <table align="center" width="500px">
+       <tbody><tr>
+        <td align="center" width="100px">
+          <center>
+
+<!------------------------------------------>     
+<!-- Name of the University/Lab goes here -->
+<!------------------------------------------>     
+    <span style="font-size:15px">University of Maryland, College-Park
+    
+        <br>
+        Istituto Italiano di Tecnologia</span><br></center><br><br>
+        <span style="font-size:14px">IEEE Conference on Robotics and Automation (ICRA) 2025</span> <br>
+</center>
+        </td>
+     </tr>
+    </tbody></table>
+
+    <center>
+     <em style="font-size:19px;font-weight:400">TL;DR: We accurately estimate 3D contact force along with contact geometry using tactile sensors</em></center><br
+     
+     </center>
+     
+<table align="center">
+              <tbody><tr>
+
+                <td><span style="font-size:14pt"><center>
+                      <a style="color:white;text-decoration: none;" class="rounded-rectangle" href="/research/FeelAnyForce_files/FeelAnyForce.pdf"> <i class="fas fa-file-pdf"></i> Paper</a>
+                </center></span></td>
+		        
+		        <td><span style="font-size:14pt"><center>
+                      <a style="color:white;text-decoration: none;" class="rounded-rectangle" href="https://arxiv.org/abs/2410.02048">  <i class="ai ai-arxiv"></i> arXiv</a>
+                </center></span></td>
+                
+                <td><span style="font-size:14pt"><center>
+                      <a style="color:white;text-decoration: none;" class="rounded-rectangle" href="https://www.youtube.com/watch?v=IfQCkUj2xbU">  <i class="fa-brands fa-youtube"></i> Demo Video</a>
+                </center></span></td>
+                
+				<td><span style="font-size:14pt"><center>
+                      <a style="color:white;text-decoration: none;" class="rounded-rectangle" href="http://github.com/prgumd/FeelAnyForce"><i class="fab fa-github"></i> Code </a>
+                </center></span></td>
+
+                
+                <td><span style="font-size:14pt"><center>
+                      <a style="color:white;text-decoration: none;" class="rounded-rectangle" href="http://huggingface.com/datasets/amirsh1376/FeelAnyForce"> <i class="fa-solid fa-database"></i> Dataset</a>
+                </center></span></td>
+                
+                     <td>
+                           <a style="color:white;text-decoration: none" class="rounded-rectangle" 
+                           onclick="openPopup()"> <i class="fas fa-book"></i> BibTeX</a> 
+                     </td> 
+                 
+              </tr>
+            </tbody></table>
+            
+            <table align="center" width="500px">
+                <tbody><tr>
+                    <td width="300px">
+                      <center>
+
+<hr>
+
+
+<a href="/research/FeelAnyForce_files/overview.gif"><img src="./research/FeelAnyForce_files/overview.gif" width="100%"></a><br>
+
+ <center><h1 style="font-size:30px">Abstract</h1></center><table align="center" width="650">
+
+
+<p style="font-size:21px; text-align:justify;">
+ In this paper, we tackle the problem of estimating 3D contact forces using vision-based tactile sensors. In particular, our goal is to estimate contact forces over a large range (up to 15 N) on any objects while generalizing across different vision-based tactile sensors. Thus, we collected a dataset of over 200K indentations using a robotic arm that pressed various indenters onto a GelSight Mini sensor mounted on a force sensor and then used the data to train a multi-head transformer for force regression. Strong generalization is achieved via accurate data collection and multi-objective optimization that leverages depth contact images.
+  Despite being trained only on primitive shapes and textures, the regressor achieves a mean absolute error of 4%  on a dataset of unseen real-world objects. We further evaluate our approach's generalization capability to other GelSight mini and DIGIT sensors, and propose a reproducible calibration procedure for adapting the pre-trained model to other vision-based sensors. Furthermore, the method was evaluated on real-world tasks, including weighing objects and controlling the deformation of delicate objects, which relies on accurate force feedback.
+</p>
+
+
+<hr style="width:90%"><br>
+
+ <center><h1 style="font-size:30px">Full Video</h1></center><table align="center" width="650">
+<div >
+<iframe style="border-radius: 10px" width="960" height="540" src="https://www.youtube.com/embed/IfQCkUj2xbU?autoplay=1&mute=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+
+<hr style="width:100%">
+
+
+
+<!-- <center><h1 style="font-size:30px">Robotic Applications</h1></center><table align="center" width="650">-->
+
+
+<!--<p style="font-size:21px; text-align:justify;">-->
+
+<!--</p>-->
+
+
+<!--<hr style="width:100%">-->
+
+<!-- <center><h1 style="font-size:30px">Results on Unseen objects</h1></center><table align="center" width="650">-->
+
+
+<!--<p style="font-size:21px; text-align:justify;">-->
+
+<!--</p>-->
+
+
+<!--<hr style="width:100%">-->
+
+ <center><h1 style="font-size:30px">Dataset</h1></center><table align="center" width="650">
+
+
+<p style="font-size:21px; text-align:justify;">
+We have meticulously collected a dataset comprising tactile images, depth image, and 3D force vectors. The data was acquired during interactions with primitive indenters below using a robotic arm ensuring precise control over the applied force. 
+    <br>
+    <div class="video-container">
+
+    <video playsinline controls autoplay loop muted width="70%" style="border-radius:7px;">
+     <source src="./research/FeelAnyForce_files/dataset_collection.webm" type="video/webm">
+     <p>Your user agent does not support the HTML5 Video element.</p>
+      </video>
+    </div>
+    <br>
+</p>
+<p style="font-size:21px; text-align:justify;">
+To minimize noise and enhance prediction accuracy, we recorded the 3D force vector only after the force reached a steady state following indentation. 
+    <div class="video-container">
+    <img src="./research/FeelAnyForce_files/force_distribution.png" width="80%" style="border-radius:10px;">
+    </div>
+    <br>
+Force distribution of the training dataset after balancing along each force axis. A slight difference between the X and Y components range arises from the rectangular shape of the sensor. Additionally, the placement of the gel on the sensor can lead to slightly assymetric distribution in the Y axis.
+</p>
+
+<hr style="width:100%">
+
+ <center><h1 style="font-size:30px">Sensor Calibration</h1></center><table align="center" width="650">
+
+
+<p style="font-size:21px; text-align:justify;">
+To compensate for sensor-specific manufacturing variations, we propose a user-friendly calibration procedure using a 3D printable setup and a set of off-the-shelf weights. The testbed and calibration indenter are accessible on <a href="https://cad.onshape.com/documents/49421fb35cd6f8baa3cf3824/w/b05d7621015714dc8ed84cee/e/5af7331f10bbd3e8d1a7921a?renderMode=0&uiState=6706da4622b2d539a3bf4891">OnShape</a>. Further instructions will be posted in the <a href="https://github.com/prgumd/FeelAnyForce">repo</a>.
+</p>
+
+    <div class="video-container">
+  
+    <video playsinline controls autoplay loop muted width="70%" style="border-radius:7px;">
+     <source src="./research/FeelAnyForce_files/calibration.webm" type="video/webm">
+     <p>Your user agent does not support the HTML5 Video element.</p>
+      </video>
+    </div>
+    
+
+
+<br>
+
+<center><h1 style="font-size:36px">Paper</h1></center><table align="center" width="750">
+    <tbody><tr>
+                <td style="padding:1em"><a href="/research/FeelAnyForce_files/FeelAnyForce.pdf"><div style="border-radius: 4px" class="frame"><img style="border-radius: 4px; height:180px" src="/research/FeelAnyForce_files/paper_thumbnail.jpg"></a></div></td>
+                <td style="padding:1em"><span style="font-size:12pt">Amir-Hossein Shahidzadeh<sup>*</sup>, Gabriele Caddeo<sup>*</sup>,<br> Koushik Alapati, Lorenzo Natale, Cornelia Ferm&#252ller, Yiannis Aloimonos<br><p style="font-size:10pt"></p><br>
+                    </span>
+		        </td>
+          </tr>
+    </tbody>
+        
+ 
+
+
+<div id="popup" class="popup">
+    <span class="close" onclick="closePopup()"><i class="fa fa-window-close" aria-hidden="true"  style="font-size:20px"></i></span>
+    <h2>BibTeX formatted citation</h2>
+    <p class="popup-text">@misc{shahidzadeh2024feelanyforceestimatingcontactforce,
+      title={FeelAnyForce: Estimating Contact Force Feedback from Tactile Sensation for Vision-Based Tactile Sensors}, 
+      author={Amir-Hossein Shahidzadeh and Gabriele Caddeo and Koushik Alapati and Lorenzo Natale and Cornelia Fermuller and Yiannis Aloimonos},
+      year={2024},
+      eprint={2410.02048},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2410.02048}, 
+}
+</div>
+    
+
+<hr style="width:100%">
+
+    <script>
+        function openPopup() {
+            document.getElementById('popup').style.display = 'block';
+        }
+
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+        }
+    </script>
+
+</body></html>
